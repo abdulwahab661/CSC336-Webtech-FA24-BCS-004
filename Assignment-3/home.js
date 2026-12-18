@@ -1,10 +1,9 @@
-// home.js  -  only for index.html
-// Loads products.json and builds the product cards.
+// Load products.json and render cards
 
 const grid = document.getElementById("product-grid");
-let products = []; // will be filled from products.json
+let products = [];
 
-// Step 1: Load the data with fetch
+// Fetch products
 async function loadProducts() {
   try {
     const response = await fetch("products.json");
@@ -18,7 +17,7 @@ async function loadProducts() {
   }
 }
 
-// Step 2: Turn every product into a card and put them in the grid
+// Render product cards
 function showProducts() {
   grid.innerHTML = products
     .map(
@@ -41,10 +40,10 @@ function showProducts() {
     .join("");
 }
 
-// Step 3: One Click Listener on the Grid
+// Handle Add to Cart clicks
 grid.addEventListener("click", function (event) {
   if (event.target.classList.contains("add-btn")) {
-    const id = Number(event.target.dataset.id); // which product?
+    const id = Number(event.target.dataset.id);
     const product = products.find((p) => p.id === id);
     addToCart(product, 1);
   }

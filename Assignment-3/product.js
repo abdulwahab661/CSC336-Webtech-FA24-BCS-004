@@ -1,12 +1,12 @@
 const details = document.getElementById("product-details");
 
 async function loadProduct() {
-  // 1. Read the ID
+  // Read product ID from URL
   const params = new URLSearchParams(window.location.search);
   const id = Number(params.get("id")) || 1;
 
   try {
-    // 2. Load all Products and Find Desired one
+    // Fetch products and find matching ID
     const response = await fetch("products.json");
     if (!response.ok) {
       throw new Error("HTTP " + response.status);
@@ -24,7 +24,7 @@ async function loadProduct() {
   }
 }
 
-// 3. Build the Page
+// Render product details
 function showProduct(product) {
   document.title = "Shophive - " + product.name;
 
@@ -44,7 +44,7 @@ function showProduct(product) {
       <div id="message" class="text-success"></div>
     </div>`;
 
-  // 4. When "Add to Cart" is clicked
+  // Handle Add to Cart
   document.getElementById("add-btn").addEventListener("click", function () {
     let qty = Number(document.getElementById("qty").value);
     if (qty < 1) {

@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "name": "Wireless Earbuds",
+    "price": 4999,
+    "image": "images/earbuds.jpg",
+    "description": "Comfortable wireless earbuds with clear sound and a long battery life. Comes with a charging case, so you can use them all day."
+  },
+  {
+    "id": 2,
+    "name": "Smart Watch",
+    "price": 8999,
+    "image": "images/smartwatch.jpg",
+    "description": "A smart watch with a bright screen that shows your time, steps and notifications. Water resistant and comfortable to wear."
+  },
+  {
+    "id": 3,
+    "name": "Bluetooth Speaker",
+    "price": 6499,
+    "image": "images/speaker.jpg",
+    "description": "A portable Bluetooth speaker with loud, deep sound. Easy to carry, so you can enjoy music anywhere."
+  },
+  {
+    "id": 4,
+    "name": "Power Bank 10000mAh",
+    "price": 3499,
+    "image": "images/powerbank.jpg",
+    "description": "A 10000mAh power bank with fast charging. Charges your phone and other devices several times on one charge."
+  },
+  {
+    "id": 5,
+    "name": "Mechanical Keyboard",
+    "price": 7999,
+    "image": "images/keyboard.jpg",
+    "description": "A compact mechanical keyboard with a satisfying key feel. Great for typing, coding and gaming."
+  },
+  {
+    "id": 6,
+    "name": "Gaming Mouse",
+    "price": 2999,
+    "image": "images/mouse.jpg",
+    "description": "A comfortable gaming mouse with colourful RGB lights and extra side buttons for fast, accurate control."
+  },
+  {
+    "id": 7,
+    "name": "HD Webcam",
+    "price": 5499,
+    "image": "images/webcam.jpg",
+    "description": "A sharp HD webcam for online classes, meetings and video calls. Just plug it in and start."
+  },
+  {
+    "id": 8,
+    "name": "USB-C Hub",
+    "price": 3999,
+    "image": "images/usbhub.jpg",
+    "description": "A multi-port hub that gives your laptop extra USB ports, so you can connect many devices at the same time."
+  }
+]

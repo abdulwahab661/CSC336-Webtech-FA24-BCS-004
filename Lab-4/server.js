@@ -2,10 +2,10 @@ const express = require("express");
 const app = express();
 const PORT = 3000;
 
-// Serve files from the public folder (our HTML page)
+// Serve static files
 app.use(express.static("public"));
 
-// Hardcoded data
+// Sample products
 const products = [
   { id: 1, name: "Wireless Mouse", price: 1850, category: "Accessories" },
   { id: 2, name: "Mechanical Keyboard", price: 7500, category: "Accessories" },
@@ -14,7 +14,7 @@ const products = [
   { id: 5, name: "Power Bank 10000mAh", price: 4500, category: "Mobile" },
 ];
 
-// The one API route
+// GET all products
 app.get("/api/products", (req, res) => {
   res.status(200).json(products);
 });

@@ -1,6 +1,4 @@
-// Drill 2: live search - filters the list while the user types
-
-// The hardcoded list of 10 product names
+// Live product search
 const products = [
   "Wireless Earbuds",
   "Smart Watch",
@@ -18,15 +16,12 @@ const searchBox = document.getElementById("search-box");
 const list = document.getElementById("product-list");
 
 function showList() {
-  // what the user typed (small letters, so "WATCH" and "watch" both work)
   const text = searchBox.value.trim().toLowerCase();
-
-  // keep only the names that contain the typed text (filter)
   const matches = products.filter(name => name.toLowerCase().includes(text));
 
-  list.innerHTML = ""; // clear the old list
+  list.innerHTML = "";
 
-  // nothing found
+  // No match found
   if (matches.length === 0) {
     const li = document.createElement("li");
     li.className = "list-group-item text-danger";
@@ -35,7 +30,7 @@ function showList() {
     return;
   }
 
-  // one <li> for every match
+  // Render matching items
   matches.forEach(function (name) {
     const li = document.createElement("li");
     li.className = "list-group-item";
@@ -44,7 +39,5 @@ function showList() {
   });
 }
 
-// "input" event = runs on every key the user types
 searchBox.addEventListener("input", showList);
-
-showList(); // show all 10 names when the page opens
+showList();

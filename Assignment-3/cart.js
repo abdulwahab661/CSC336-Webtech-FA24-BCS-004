@@ -1,25 +1,25 @@
 let cart = loadCart();
 
-// Read the saved cart from the browser (or start with an empty one)
+// Load cart from localStorage
 function loadCart() {
   const saved = localStorage.getItem("cart");
   if (saved === null) {
     return [];
   }
-  return JSON.parse(saved); //
+  return JSON.parse(saved);
 }
 
-// Save the cart in the browser
+// Save cart to localStorage
 function saveCart() {
-  localStorage.setItem("cart", JSON.stringify(cart)); // array -> text
+  localStorage.setItem("cart", JSON.stringify(cart));
 }
 
-// Add a product to the cart
+// Add product or increment qty
 function addToCart(product, qty) {
   const existing = cart.find((item) => item.id === product.id);
 
   if (existing) {
-    existing.qty = existing.qty + qty; // yes: just increase the quantity
+    existing.qty = existing.qty + qty;
   } else {
     cart.push({
       id: product.id,
@@ -34,7 +34,7 @@ function addToCart(product, qty) {
   updateCartCount();
 }
 
-// Change the quantity by +1 or -1 (never below 1)
+// Update qty (min 1)
 function changeQty(id, change) {
   const item = cart.find((item) => item.id === id);
   item.qty = item.qty + change;
@@ -45,14 +45,14 @@ function changeQty(id, change) {
   updateCartCount();
 }
 
-// Remove one product from the cart
+// Remove item by id
 function removeFromCart(id) {
-  cart = cart.filter((item) => item.id !== id); // keep everything except this id
+  cart = cart.filter((item) => item.id !== id);
   saveCart();
   updateCartCount();
 }
 
-// Empty the whole cart (used after the order is placed)
+// Clear entire cart
 function clearCart() {
   cart = [];
   saveCart();
@@ -64,7 +64,7 @@ function updateCartCount() {
   document.getElementById("cart-count").textContent = totalItems;
 }
 
-// Turn 4999 into "Rs. 4,999"
+// Format price as PKR
 function formatPrice(price) {
   return "Rs. " + price.toLocaleString("en-US");
 }

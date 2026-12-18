@@ -28,9 +28,7 @@
   text-decoration: underline;
 }
 
-/* ---------- Assignment 3 additions ---------- */
-
-/* small product picture inside the cart table */
+/* Cart thumbnail */
 .cart-img {
   width: 60px;
   height: 60px;

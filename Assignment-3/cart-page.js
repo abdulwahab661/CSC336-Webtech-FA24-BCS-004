@@ -1,6 +1,4 @@
-// cart-page.js  -  only for cart.html
-// Part 1: Show the cart (table + total)
-// Part 2: Checkout form validation with regex
+// Cart table rendering and checkout validation
 
 const cartItems = document.getElementById("cart-items");
 const cartTotal = document.getElementById("cart-total");
@@ -9,7 +7,7 @@ const cartSection = document.getElementById("cart-section");
 const checkoutSection = document.getElementById("checkout-section");
 const successMessage = document.getElementById("success-message");
 
-/* ---------------- Part 1: Show the Cart ---------------- */
+// Render cart items and total
 
 function showCart() {
   if (cart.length === 0) {
@@ -22,7 +20,7 @@ function showCart() {
     checkoutSection.classList.remove("d-none");
   }
 
-  // One table row for every item in the cart
+  // Render table rows
   cartItems.innerHTML = cart
     .map(
       (item) => `
@@ -40,12 +38,12 @@ function showCart() {
     )
     .join("");
 
-  // Running total (reduce)
+  // Calculate total
   const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   cartTotal.textContent = formatPrice(total);
 }
 
-// One click listener for all
+// Event delegation for +, -, Remove
 cartItems.addEventListener("click", function (event) {
   const button = event.target;
   const id = Number(button.dataset.id);
@@ -63,7 +61,7 @@ cartItems.addEventListener("click", function (event) {
   showCart();
 });
 
-/* ---------------- Part 2: Checkout Form ---------------- */
+// Checkout form validation
 
 const form = document.getElementById("checkout-form");
 const nameInput = document.getElementById("name");
@@ -71,10 +69,10 @@ const emailInput = document.getElementById("email");
 const phoneInput = document.getElementById("phone");
 const addressInput = document.getElementById("address");
 
-// Regex
-const namePattern = /^[A-Za-z ]{2,50}$/; // letters and spaces, 2 to 50 characters
-const emailPattern = /^[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}$/; // something@something.com (also works for name@comsats.edu.pk)
-const phonePattern = /^03\d{2}-?\d{7}$/; // 0300-1234567 (dash is optional)
+// Validation patterns
+const namePattern = /^[A-Za-z ]{2,50}$/;
+const emailPattern = /^[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}$/;
+const phonePattern = /^03\d{2}-?\d{7}$/;
 
 function checkName(value) {
   if (!namePattern.test(value)) {
@@ -114,7 +112,7 @@ function showError(input, message) {
 }
 
 form.addEventListener("submit", function (event) {
-  event.preventDefault(); // stop the page from reloading / submitting
+  event.preventDefault();
 
   const nameError = checkName(nameInput.value.trim());
   const emailError = checkEmail(emailInput.value.trim());
