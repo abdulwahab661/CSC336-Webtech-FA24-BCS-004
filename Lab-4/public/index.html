@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shophive Products</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #fff; color: #222; }
+    header { background: #FCB800; padding: 16px; }
+    h1 { margin: 0; font-size: 22px; }
+    main { max-width: 600px; margin: auto; padding: 16px; }
+    li { padding: 12px 0; border-bottom: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <header><h1>Shophive Products</h1></header>
+  <main>
+    <p id="message">Loading products...</p>
+    <ul id="list"></ul>
+  </main>
+
+  <script>
+    async function loadProducts() {
+      const message = document.getElementById("message");
+      const list = document.getElementById("list");
+
+      try {
+        const response = await fetch("/api/products");
+        if (!response.ok) {
+          throw new Error("Status " + response.status);
+        }
+        const products = await response.json();
+
+        products.forEach(function (product) {
+          const item = document.createElement("li");
+          item.textContent = product.name + " - Rs. " + product.price + " (" + product.category + ")";
+          list.appendChild(item);
+        });
+        message.textContent = "";
+      } catch (error) {
+        message.textContent = "Could not load products. Check that the server is running.";
+      }
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>
