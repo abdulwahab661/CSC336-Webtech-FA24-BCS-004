@@ -30,8 +30,9 @@
    ```
 
 ## Routes
-- `GET /` — Renders the Shophive home page (`views/index.ejs`).
-- `GET /products/:id` — Renders the product details page (`views/product.ejs`).
+- `GET /` — Reads all products via `Product.find()` and renders `views/index.ejs` (shows `"No products available"` if empty).
+- `GET /products/:id` — Reads a single product via `Product.findById()` and renders `views/product.ejs` (invalid or missing ID returns styled `404` `"Product not found"`).
+- `*` (unknown URL) — Catch-all `404` handler rendering styled `views/error.ejs`.
 
 ## Files Created / Modified
 ### Task 1 — Express Server & EJS Views
@@ -46,13 +47,19 @@
 - `views/product.ejs` — Converted from `product.html`, includes header/footer partials.
 - `public/style.css` — Moved from `style.css` unchanged.
 - `public/images/` — Moved from `images/` unchanged.
-- `README.md` — Updated with personal numbers, run instructions, routes, changed files, and AI tool disclosure.
+- `README.md` — Maintained project documentation.
 
 ### Task 2 — Mongoose Model & Seed Script
-- `models/Product.js` — Mongoose schema with `name` (required, trimmed), `price` (required, min 0), `category` (required enum: `Audio`, `Wearables & Power`, `Computer Accessories`, `Peripherals`), `image`, `description`, `stock` (min 0, default 10), and `timestamps: true`.
-- `seed.js` — Idempotent seed script that clears existing products and inserts exactly **12** realistic Shophive products (`P = 12`).
-- `app.js` — Connects to MongoDB via `MONGO_URI`, logs `"Connected to MongoDB"` on success, logs a clear error and exits on failure.
-- `README.md` — Documented Task 2 files.
+- `models/Product.js` — Mongoose schema with `name`, `price`, `category` enum, `image`, `description`, `stock` (default `10`), and `timestamps: true`.
+- `seed.js` — Idempotent seed script inserting **12** realistic Shophive products (`P = 12`).
+- `app.js` — Added `MONGO_URI` connection printing `"Connected to MongoDB"` or exiting on failure.
+
+### Task 3 — Show Products from Database & Error Pages
+- `routes/productRoutes.js` — Queries `Product.find()` for `/` and `Product.findById()` for `/products/:id`; checks `ObjectId.isValid` and missing docs to render styled `404` `"Product not found"`.
+- `views/index.ejs` — Replaced hard-coded cards with dynamic loop, two-decimal prices, `/products/:id` links, and `"No products available"` empty state.
+- `views/product.ejs` — Displays `name`, `price` (two decimals), `category`, `description`, and `"In stock"` / `"Out of stock"` badge.
+- `views/error.ejs` — Styled reusable `404` / `500` page preserving Shophive header, footer, and Bootstrap styling.
+- `app.js` — Added catch-all `404` handler and 4-parameter `500` error-handling middleware registered last.
 
 ## AI Tools Used
 - Google Gemini (used to analyse the question paper and Assignment 2 code, implement tasks step by step, verify tests, and maintain documentation).

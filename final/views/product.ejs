@@ -1,22 +1,27 @@
-<%- include('partials/header', { title: 'Shophive - Product Details', activePage: 'product' }) %>
+<%- include('partials/header', { title: 'Shophive - ' + product.name, activePage: 'product' }) %>
 
     <main class="container my-5 flex-grow-1">
       <div class="row g-4">
         <div class="col-12 col-md-6">
           <img
-            src="/images/earbuds.jpg"
+            src="<%= product.image || '/images/earbuds.jpg' %>"
             class="img-fluid rounded"
-            alt="Wireless Earbuds"
+            alt="<%= product.name %>"
           />
         </div>
 
         <div class="col-12 col-md-6">
-          <h1>Wireless Earbuds</h1>
-          <p class="fs-3 fw-bold">Rs. 4,999</p>
-          <p>
-            Comfortable wireless earbuds with clear sound and a long battery
-            life. Comes with a charging case, so you can use them all day.
+          <span class="badge bg-secondary mb-2"><%= product.category %></span>
+          <h1><%= product.name %></h1>
+          <p class="fs-3 fw-bold">Rs. <%= product.price.toFixed(2) %></p>
+          <p class="mb-3">
+            <% if (product.stock > 0) { %>
+              <span class="badge bg-success">In stock</span>
+            <% } else { %>
+              <span class="badge bg-danger">Out of stock</span>
+            <% } %>
           </p>
+          <p><%= product.description %></p>
 
           <!-- Quantity -->
           <label for="qty" class="form-label">Quantity</label>
@@ -26,10 +31,12 @@
             class="form-control w-25 mb-3"
             value="1"
             min="1"
-            max="10"
+            max="<%= product.stock > 0 ? product.stock : 1 %>"
           />
 
-          <button class="btn btn-warning btn-lg">Add to Cart</button>
+          <button class="btn btn-warning btn-lg" <%= product.stock <= 0 ? 'disabled' : '' %>>
+            Add to Cart
+          </button>
         </div>
       </div>
     </main>

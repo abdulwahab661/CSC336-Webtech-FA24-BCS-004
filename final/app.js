@@ -19,6 +19,27 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Routes
 app.use('/', productRoutes);
 
+// Catch-all 404 handler for unknown URLs
+app.use((req, res) => {
+  res.status(404).render('error', {
+    title: 'Shophive - Page Not Found',
+    statusCode: 404,
+    heading: 'Page not found',
+    message: 'The page you requested could not be found.',
+  });
+});
+
+// Error-handling middleware (four parameters, registered last)
+app.use((err, req, res, next) => {
+  console.error('Server error:', err);
+  res.status(500).render('error', {
+    title: 'Shophive - Server Error',
+    statusCode: 500,
+    heading: 'Something went wrong',
+    message: 'An unexpected error occurred. Please try again later.',
+  });
+});
+
 // Connect to MongoDB and start server
 async function startServer() {
   if (!MONGO_URI) {
