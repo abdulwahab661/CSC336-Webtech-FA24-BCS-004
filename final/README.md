@@ -12,27 +12,16 @@
 
 ## How to Run
 1. Navigate to `final/`
-2. Copy `.env.example` to `.env` and fill in your values:
-   - `PORT` (optional, defaults to `3000`)
-   - `MONGO_URI` (required, e.g. `mongodb://127.0.0.1:27017/shophive_final`)
-   - `SESSION_SECRET` (required for `express-session`)
-3. Install dependencies:
-   ```bash
-   npm install
-   ```
-4. Seed the database (safe to run multiple times — clears and inserts 12 products):
-   ```bash
-   npm run seed
-   ```
-5. Start the server:
-   ```bash
-   npm start
-   ```
+2. Copy `.env.example` to `.env` and fill in `PORT`, `MONGO_URI`, and `SESSION_SECRET`.
+3. `npm install`
+4. `npm run seed`
+5. `npm start`
 
 ## Routes
-- `GET /` — Reads all products via `Product.find()` and renders `views/index.ejs` (shows `"No products available"` if empty).
-- `GET /products/:id` — Reads a single product via `Product.findById()` and renders `views/product.ejs` (invalid or missing ID returns styled `404` `"Product not found"`).
-- `POST /cart/add/:id` — Validates product existence, stock, and `Q = 7` / stock limit; stores `{ productId, qty }` in `req.session.cart`, sets flash message, and redirects back (PRG).
+- `GET /` — Reads all products via `Product.find()` and renders `views/index.ejs`.
+- `GET /products/:id` — Reads a single product via `Product.findById()` and renders `views/product.ejs` (invalid/missing ID → styled `404` `"Product not found"`).
+- `GET /cart` — Loads all cart products in a single `$in` query and renders `views/cart.ejs` with subtotal, shipping (`Free` if `>= Rs. 400`, else `Rs. 200`), and grand total.
+- `POST /cart/add/:id` — Validates product, stock, and `Q = 7` limit; updates session cart and redirects back (PRG).
 - `*` (unknown URL) — Catch-all `404` handler rendering styled `views/error.ejs`.
 
 ## Files Created / Modified
@@ -40,19 +29,17 @@
 - `package.json`, `.gitignore`, `.env.example`, `app.js`, `routes/productRoutes.js`, `views/partials/header.ejs`, `views/partials/footer.ejs`, `views/index.ejs`, `views/product.ejs`, `public/style.css`, `public/images/`, `README.md`.
 
 ### Task 2 — Mongoose Model & Seed Script
-- `models/Product.js` — Schema with `name`, `price`, `category` enum, `image`, `description`, `stock` (default `10`), `timestamps: true`.
-- `seed.js` — Idempotent seed script inserting **12** products (`P = 12`).
-- `app.js` — MongoDB connection via `MONGO_URI`.
+- `models/Product.js`, `seed.js`, `app.js`.
 
 ### Task 3 — Show Products from Database & Error Pages
 - `routes/productRoutes.js`, `views/index.ejs`, `views/product.ejs`, `views/error.ejs`, `app.js`.
 
 ### Task 4 — Sessions & Add to Cart
-- `package.json` — Installed `express-session` and `connect-flash`.
-- `app.js` — Added `express.urlencoded`, `express-session` (`httpOnly: true`, `sameSite: 'lax'`, `maxAge: 3600000`, secret from `.env`), `connect-flash`, locals for `cartCount` and `flash`, and mounted `cartRoutes`.
-- `routes/cartRoutes.js` — Handles `POST /cart/add/:id` with stock & `Q = 7` validation, flash messages, and PRG redirect.
-- `views/partials/header.ejs` — Renders dynamic cart count badge and escaped success/error flash alerts.
-- `views/index.ejs` & `views/product.ejs` — Converted "Add to Cart" buttons to HTML `POST /cart/add/:id` forms (product page also sends `qty`).
+- `package.json`, `app.js`, `routes/cartRoutes.js`, `views/partials/header.ejs`, `views/index.ejs`, `views/product.ejs`.
+
+### Task 5 — Cart Page
+- `routes/cartRoutes.js` — Added `GET /cart` using single `Product.find({ _id: { $in: validIds } })` query and `.map()` / `.reduce()` to calculate subtotal, shipping (`Rs. 200` or `"Free"` at `T = 400`), grand total, and free-shipping gap.
+- `views/cart.ejs` — Cart table (image, name, price, qty, line total), Order Summary card, `"Add Rs. X more for free shipping"`, and `"Your cart is empty"` state with link back to `/`.
 
 ## AI Tools Used
 - Google Gemini (used to analyse the question paper and Assignment 2 code, implement tasks step by step, verify tests, and maintain documentation).

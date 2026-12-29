@@ -1,0 +1,87 @@
+<%- include('partials/header', { title: 'Shophive - Shopping Cart', activePage: '' }) %>
+
+    <main class="container my-5 flex-grow-1">
+      <h2 class="mb-4">Your Shopping Cart</h2>
+
+      <% if (!items || items.length === 0) { %>
+        <div class="card shadow-sm border-0 text-center p-5">
+          <h4 class="mb-3">Your cart is empty</h4>
+          <p class="text-muted mb-4">Looks like you have not added any electronics yet.</p>
+          <div>
+            <a href="/" class="btn btn-warning fw-semibold px-4">Continue Shopping</a>
+          </div>
+        </div>
+      <% } else { %>
+        <div class="table-responsive mb-4">
+          <table class="table table-bordered align-middle">
+            <thead class="table-dark">
+              <tr>
+                <th scope="col" style="width: 100px;">Image</th>
+                <th scope="col">Product</th>
+                <th scope="col" class="text-end">Price</th>
+                <th scope="col" class="text-center">Quantity</th>
+                <th scope="col" class="text-end">Line Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% items.forEach(function (item) { %>
+                <tr>
+                  <td>
+                    <a href="/products/<%= item.product._id %>">
+                      <img
+                        src="<%= item.product.image || '/images/earbuds.jpg' %>"
+                        alt="<%= item.product.name %>"
+                        class="img-fluid rounded"
+                        style="width: 80px; height: 60px; object-fit: cover;"
+                      />
+                    </a>
+                  </td>
+                  <td>
+                    <a href="/products/<%= item.product._id %>" class="text-decoration-none text-dark fw-semibold">
+                      <%= item.product.name %>
+                    </a>
+                    <div class="small text-muted"><%= item.product.category %></div>
+                  </td>
+                  <td class="text-end">Rs. <%= item.product.price.toFixed(2) %></td>
+                  <td class="text-center"><%= item.qty %></td>
+                  <td class="text-end fw-bold">Rs. <%= item.lineTotal.toFixed(2) %></td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="row justify-content-end">
+          <div class="col-12 col-md-5 col-lg-4">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title mb-3">Order Summary</h5>
+                <div class="d-flex justify-content-between mb-2">
+                  <span>Subtotal</span>
+                  <span>Rs. <%= subtotal.toFixed(2) %></span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                  <span>Shipping</span>
+                  <span class="<%= shipping === 0 ? 'text-success fw-semibold' : '' %>">
+                    <%= shippingLabel %>
+                  </span>
+                </div>
+                <% if (amountForFreeShipping > 0) { %>
+                  <div class="alert alert-warning py-2 px-3 small mb-3" role="alert">
+                    Add Rs. <%= amountForFreeShipping.toFixed(2) %> more for free shipping
+                  </div>
+                <% } %>
+                <hr />
+                <div class="d-flex justify-content-between fw-bold fs-5 mb-3">
+                  <span>Grand Total</span>
+                  <span>Rs. <%= grandTotal.toFixed(2) %></span>
+                </div>
+                <a href="/" class="btn btn-outline-dark w-100">Continue Shopping</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% } %>
+    </main>
+
+<%- include('partials/footer') %>

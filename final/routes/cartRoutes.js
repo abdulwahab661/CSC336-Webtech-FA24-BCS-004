@@ -3,8 +3,70 @@ const mongoose = require('mongoose');
 const router = express.Router();
 const Product = require('../models/Product');
 
-// Q = (N mod 5) + 3 = (4 mod 5) + 3 = 7 (FA24-BCS-004)
-const MAX_CART_QTY = 7;
+// Personal numbers derived from FA24-BCS-004 (N = 4)
+const MAX_CART_QTY = 7; // Q = (N mod 5) + 3 = 7
+const FREE_SHIPPING_THRESHOLD = 400; // T = N * 100 = Rs. 400
+const SHIPPING_FEE = 200; // Rs. 200 flat shipping below T
+
+// GET /cart - Load cart products in ONE query ($in) and render cart page
+router.get('/cart', async (req, res, next) => {
+  try {
+    const cart = Array.isArray(req.session.cart) ? req.session.cart : [];
+
+    if (cart.length === 0) {
+      return res.render('cart', {
+        items: [],
+        subtotal: 0,
+        shipping: 0,
+        shippingLabel: 'Free',
+        grandTotal: 0,
+        amountForFreeShipping: 0,
+        freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
+      });
+    }
+
+    const validIds = cart
+      .map((item) => item.productId)
+      .filter((id) => mongoose.Types.ObjectId.isValid(id));
+
+    const products = await Product.find({ _id: { $in: validIds } });
+    const productMap = new Map(products.map((p) => [p._id.toString(), p]));
+
+    const items = cart
+      .filter((item) => productMap.has(item.productId))
+      .map((item) => {
+        const product = productMap.get(item.productId);
+        const lineTotal = product.price * item.qty;
+        return {
+          product,
+          qty: item.qty,
+          lineTotal,
+        };
+      });
+
+    const subtotal = items.reduce((sum, item) => sum + item.lineTotal, 0);
+    const qualifiesForFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
+    const shipping = items.length > 0 && !qualifiesForFreeShipping ? SHIPPING_FEE : 0;
+    const shippingLabel = shipping === 0 ? 'Free' : `Rs. ${shipping.toFixed(2)}`;
+    const grandTotal = subtotal + shipping;
+    const amountForFreeShipping =
+      items.length > 0 && !qualifiesForFreeShipping
+        ? FREE_SHIPPING_THRESHOLD - subtotal
+        : 0;
+
+    return res.render('cart', {
+      items,
+      subtotal,
+      shipping,
+      shippingLabel,
+      grandTotal,
+      amountForFreeShipping,
+      freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
+    });
+  } catch (err) {
+    next(err);
+  }
+});
 
 // POST /cart/add/:id - Add a product to the server-side session cart
 router.post('/cart/add/:id', async (req, res, next) => {
