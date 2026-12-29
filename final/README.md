@@ -14,13 +14,13 @@
 1. Navigate to `final/`
 2. Copy `.env.example` to `.env` and fill in your values:
    - `PORT` (optional, defaults to `3000`)
-   - `MONGO_URI` (required from Task 2 onward)
+   - `MONGO_URI` (required, e.g. `mongodb://127.0.0.1:27017/shophive_final`)
    - `SESSION_SECRET` (required from Task 4 onward)
 3. Install dependencies:
    ```bash
    npm install
    ```
-4. Seed the database (from Task 2 onward):
+4. Seed the database (safe to run multiple times — clears and inserts 12 products):
    ```bash
    npm run seed
    ```
@@ -47,6 +47,12 @@
 - `public/style.css` — Moved from `style.css` unchanged.
 - `public/images/` — Moved from `images/` unchanged.
 - `README.md` — Updated with personal numbers, run instructions, routes, changed files, and AI tool disclosure.
+
+### Task 2 — Mongoose Model & Seed Script
+- `models/Product.js` — Mongoose schema with `name` (required, trimmed), `price` (required, min 0), `category` (required enum: `Audio`, `Wearables & Power`, `Computer Accessories`, `Peripherals`), `image`, `description`, `stock` (min 0, default 10), and `timestamps: true`.
+- `seed.js` — Idempotent seed script that clears existing products and inserts exactly **12** realistic Shophive products (`P = 12`).
+- `app.js` — Connects to MongoDB via `MONGO_URI`, logs `"Connected to MongoDB"` on success, logs a clear error and exits on failure.
+- `README.md` — Documented Task 2 files.
 
 ## AI Tools Used
 - Google Gemini (used to analyse the question paper and Assignment 2 code, implement tasks step by step, verify tests, and maintain documentation).
