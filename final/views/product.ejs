@@ -23,20 +23,23 @@
           </p>
           <p><%= product.description %></p>
 
-          <!-- Quantity -->
-          <label for="qty" class="form-label">Quantity</label>
-          <input
-            type="number"
-            id="qty"
-            class="form-control w-25 mb-3"
-            value="1"
-            min="1"
-            max="<%= product.stock > 0 ? product.stock : 1 %>"
-          />
+          <!-- Add to Cart Form -->
+          <form method="POST" action="/cart/add/<%= product._id %>">
+            <label for="qty" class="form-label">Quantity</label>
+            <input
+              type="number"
+              id="qty"
+              name="qty"
+              class="form-control w-25 mb-3"
+              value="1"
+              min="1"
+              <%= product.stock <= 0 ? 'disabled' : '' %>
+            />
 
-          <button class="btn btn-warning btn-lg" <%= product.stock <= 0 ? 'disabled' : '' %>>
-            Add to Cart
-          </button>
+            <button type="submit" class="btn btn-warning btn-lg" <%= product.stock <= 0 ? 'disabled' : '' %>>
+              Add to Cart
+            </button>
+          </form>
         </div>
       </div>
     </main>

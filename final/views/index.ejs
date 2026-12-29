@@ -43,7 +43,11 @@
                   </h5>
                   <p class="fw-bold mb-3">Rs. <%= product.price.toFixed(2) %></p>
                   <div class="mt-auto">
-                    <button class="btn btn-warning">Add to Cart</button>
+                    <form method="POST" action="/cart/add/<%= product._id %>">
+                      <button type="submit" class="btn btn-warning" <%= product.stock <= 0 ? 'disabled' : '' %>>
+                        <%= product.stock > 0 ? 'Add to Cart' : 'Out of Stock' %>
+                      </button>
+                    </form>
                   </div>
                 </div>
               </div>

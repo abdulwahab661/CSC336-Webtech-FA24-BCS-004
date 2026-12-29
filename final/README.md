@@ -15,7 +15,7 @@
 2. Copy `.env.example` to `.env` and fill in your values:
    - `PORT` (optional, defaults to `3000`)
    - `MONGO_URI` (required, e.g. `mongodb://127.0.0.1:27017/shophive_final`)
-   - `SESSION_SECRET` (required from Task 4 onward)
+   - `SESSION_SECRET` (required for `express-session`)
 3. Install dependencies:
    ```bash
    npm install
@@ -32,34 +32,27 @@
 ## Routes
 - `GET /` — Reads all products via `Product.find()` and renders `views/index.ejs` (shows `"No products available"` if empty).
 - `GET /products/:id` — Reads a single product via `Product.findById()` and renders `views/product.ejs` (invalid or missing ID returns styled `404` `"Product not found"`).
+- `POST /cart/add/:id` — Validates product existence, stock, and `Q = 7` / stock limit; stores `{ productId, qty }` in `req.session.cart`, sets flash message, and redirects back (PRG).
 - `*` (unknown URL) — Catch-all `404` handler rendering styled `views/error.ejs`.
 
 ## Files Created / Modified
 ### Task 1 — Express Server & EJS Views
-- `package.json` — Initialized npm project, installed `express`, `ejs`, `mongoose` (`8.x`), and `dotenv`; added `start` and `seed` scripts.
-- `.gitignore` — Excludes `node_modules/` and `.env` from Git.
-- `.env.example` — Placeholder environment variables (`PORT`, `MONGO_URI`, `SESSION_SECRET`).
-- `app.js` — Express server serving `public/`, configured with EJS view engine and mounted `productRoutes` on `PORT` (default `3000`).
-- `routes/productRoutes.js` — Express Router handling `GET /` and `GET /products/:id`.
-- `views/partials/header.ejs` — Shared navbar/head partial (preserves Assignment 2 Bootstrap styling and Shophive design).
-- `views/partials/footer.ejs` — Shared footer and Bootstrap JS partial.
-- `views/index.ejs` — Converted from `index.html`, includes header/footer partials and links product cards to `/products/:id`.
-- `views/product.ejs` — Converted from `product.html`, includes header/footer partials.
-- `public/style.css` — Moved from `style.css` unchanged.
-- `public/images/` — Moved from `images/` unchanged.
-- `README.md` — Maintained project documentation.
+- `package.json`, `.gitignore`, `.env.example`, `app.js`, `routes/productRoutes.js`, `views/partials/header.ejs`, `views/partials/footer.ejs`, `views/index.ejs`, `views/product.ejs`, `public/style.css`, `public/images/`, `README.md`.
 
 ### Task 2 — Mongoose Model & Seed Script
-- `models/Product.js` — Mongoose schema with `name`, `price`, `category` enum, `image`, `description`, `stock` (default `10`), and `timestamps: true`.
-- `seed.js` — Idempotent seed script inserting **12** realistic Shophive products (`P = 12`).
-- `app.js` — Added `MONGO_URI` connection printing `"Connected to MongoDB"` or exiting on failure.
+- `models/Product.js` — Schema with `name`, `price`, `category` enum, `image`, `description`, `stock` (default `10`), `timestamps: true`.
+- `seed.js` — Idempotent seed script inserting **12** products (`P = 12`).
+- `app.js` — MongoDB connection via `MONGO_URI`.
 
 ### Task 3 — Show Products from Database & Error Pages
-- `routes/productRoutes.js` — Queries `Product.find()` for `/` and `Product.findById()` for `/products/:id`; checks `ObjectId.isValid` and missing docs to render styled `404` `"Product not found"`.
-- `views/index.ejs` — Replaced hard-coded cards with dynamic loop, two-decimal prices, `/products/:id` links, and `"No products available"` empty state.
-- `views/product.ejs` — Displays `name`, `price` (two decimals), `category`, `description`, and `"In stock"` / `"Out of stock"` badge.
-- `views/error.ejs` — Styled reusable `404` / `500` page preserving Shophive header, footer, and Bootstrap styling.
-- `app.js` — Added catch-all `404` handler and 4-parameter `500` error-handling middleware registered last.
+- `routes/productRoutes.js`, `views/index.ejs`, `views/product.ejs`, `views/error.ejs`, `app.js`.
+
+### Task 4 — Sessions & Add to Cart
+- `package.json` — Installed `express-session` and `connect-flash`.
+- `app.js` — Added `express.urlencoded`, `express-session` (`httpOnly: true`, `sameSite: 'lax'`, `maxAge: 3600000`, secret from `.env`), `connect-flash`, locals for `cartCount` and `flash`, and mounted `cartRoutes`.
+- `routes/cartRoutes.js` — Handles `POST /cart/add/:id` with stock & `Q = 7` validation, flash messages, and PRG redirect.
+- `views/partials/header.ejs` — Renders dynamic cart count badge and escaped success/error flash alerts.
+- `views/index.ejs` & `views/product.ejs` — Converted "Add to Cart" buttons to HTML `POST /cart/add/:id` forms (product page also sends `qty`).
 
 ## AI Tools Used
 - Google Gemini (used to analyse the question paper and Assignment 2 code, implement tasks step by step, verify tests, and maintain documentation).

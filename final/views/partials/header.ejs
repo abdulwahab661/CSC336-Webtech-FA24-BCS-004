@@ -38,7 +38,26 @@
             </li>
           </ul>
 
-          <a href="#" class="btn btn-dark">🛒 Cart (0)</a>
+          <a href="/cart" class="btn btn-dark">
+            🛒 Cart (<%= typeof cartCount !== 'undefined' ? cartCount : 0 %>)
+          </a>
         </div>
       </div>
     </nav>
+
+    <% if (typeof flash !== 'undefined' && (flash.success.length > 0 || flash.error.length > 0)) { %>
+      <div class="container mt-3">
+        <% flash.success.forEach(function (msg) { %>
+          <div class="alert alert-success alert-dismissible fade show mb-2" role="alert">
+            <%= msg %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        <% }); %>
+        <% flash.error.forEach(function (msg) { %>
+          <div class="alert alert-danger alert-dismissible fade show mb-2" role="alert">
+            <%= msg %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        <% }); %>
+      </div>
+    <% } %>
