@@ -1,7 +1,14 @@
 <%- include('partials/header', { title: 'Shophive - Shopping Cart', activePage: '' }) %>
 
     <main class="container my-5 flex-grow-1">
-      <h2 class="mb-4">Your Shopping Cart</h2>
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Your Shopping Cart</h2>
+        <% if (items && items.length > 0) { %>
+          <form method="POST" action="/cart/clear">
+            <button type="submit" class="btn btn-outline-danger btn-sm">Clear cart</button>
+          </form>
+        <% } %>
+      </div>
 
       <% if (!items || items.length === 0) { %>
         <div class="card shadow-sm border-0 text-center p-5">
@@ -19,8 +26,9 @@
                 <th scope="col" style="width: 100px;">Image</th>
                 <th scope="col">Product</th>
                 <th scope="col" class="text-end">Price</th>
-                <th scope="col" class="text-center">Quantity</th>
+                <th scope="col" class="text-center" style="width: 190px;">Quantity</th>
                 <th scope="col" class="text-end">Line Total</th>
+                <th scope="col" class="text-center" style="width: 100px;">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -43,8 +51,24 @@
                     <div class="small text-muted"><%= item.product.category %></div>
                   </td>
                   <td class="text-end">Rs. <%= item.product.price.toFixed(2) %></td>
-                  <td class="text-center"><%= item.qty %></td>
+                  <td>
+                    <form method="POST" action="/cart/update/<%= item.product._id %>" class="d-flex justify-content-center gap-2">
+                      <input
+                        type="number"
+                        name="qty"
+                        value="<%= item.qty %>"
+                        class="form-control form-control-sm text-center"
+                        style="width: 70px;"
+                      />
+                      <button type="submit" class="btn btn-warning btn-sm">Update</button>
+                    </form>
+                  </td>
                   <td class="text-end fw-bold">Rs. <%= item.lineTotal.toFixed(2) %></td>
+                  <td class="text-center">
+                    <form method="POST" action="/cart/remove/<%= item.product._id %>">
+                      <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+                    </form>
+                  </td>
                 </tr>
               <% }); %>
             </tbody>

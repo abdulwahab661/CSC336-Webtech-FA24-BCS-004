@@ -20,26 +20,20 @@
 ## Routes
 - `GET /` — Reads all products via `Product.find()` and renders `views/index.ejs`.
 - `GET /products/:id` — Reads a single product via `Product.findById()` and renders `views/product.ejs` (invalid/missing ID → styled `404` `"Product not found"`).
-- `GET /cart` — Loads all cart products in a single `$in` query and renders `views/cart.ejs` with subtotal, shipping (`Free` if `>= Rs. 400`, else `Rs. 200`), and grand total.
+- `GET /cart` — Loads all cart products in one `$in` query, auto-drops deleted DB products with a flash message, and renders `views/cart.ejs`.
 - `POST /cart/add/:id` — Validates product, stock, and `Q = 7` limit; updates session cart and redirects back (PRG).
+- `POST /cart/update/:id` — Updates item quantity (same `Q = 7` / stock limits; `<= 0` removes item).
+- `POST /cart/remove/:id` — Removes an item from the session cart.
+- `POST /cart/clear` — Empties the entire session cart.
 - `*` (unknown URL) — Catch-all `404` handler rendering styled `views/error.ejs`.
 
 ## Files Created / Modified
-### Task 1 — Express Server & EJS Views
-- `package.json`, `.gitignore`, `.env.example`, `app.js`, `routes/productRoutes.js`, `views/partials/header.ejs`, `views/partials/footer.ejs`, `views/index.ejs`, `views/product.ejs`, `public/style.css`, `public/images/`, `README.md`.
+### Tasks 1–5
+- `package.json`, `.gitignore`, `.env.example`, `app.js`, `models/Product.js`, `seed.js`, `routes/productRoutes.js`, `routes/cartRoutes.js`, `views/partials/header.ejs`, `views/partials/footer.ejs`, `views/index.ejs`, `views/product.ejs`, `views/cart.ejs`, `views/error.ejs`, `public/style.css`, `public/images/`, `README.md`.
 
-### Task 2 — Mongoose Model & Seed Script
-- `models/Product.js`, `seed.js`, `app.js`.
-
-### Task 3 — Show Products from Database & Error Pages
-- `routes/productRoutes.js`, `views/index.ejs`, `views/product.ejs`, `views/error.ejs`, `app.js`.
-
-### Task 4 — Sessions & Add to Cart
-- `package.json`, `app.js`, `routes/cartRoutes.js`, `views/partials/header.ejs`, `views/index.ejs`, `views/product.ejs`.
-
-### Task 5 — Cart Page
-- `routes/cartRoutes.js` — Added `GET /cart` using single `Product.find({ _id: { $in: validIds } })` query and `.map()` / `.reduce()` to calculate subtotal, shipping (`Rs. 200` or `"Free"` at `T = 400`), grand total, and free-shipping gap.
-- `views/cart.ejs` — Cart table (image, name, price, qty, line total), Order Summary card, `"Add Rs. X more for free shipping"`, and `"Your cart is empty"` state with link back to `/`.
+### Task 6 — Update & Remove
+- `routes/cartRoutes.js` — Added `POST /cart/update/:id`, `POST /cart/remove/:id`, `POST /cart/clear`, and deleted-product detection/auto-drop in `GET /cart` with flash message.
+- `views/cart.ejs` — Added quantity input + `"Update"` form, `"Remove"` form per row, and `"Clear cart"` button.
 
 ## AI Tools Used
 - Google Gemini (used to analyse the question paper and Assignment 2 code, implement tasks step by step, verify tests, and maintain documentation).
