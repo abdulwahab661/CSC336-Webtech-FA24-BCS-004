@@ -5,6 +5,8 @@ const session = require('express-session');
 const flash = require('connect-flash');
 const path = require('path');
 
+const requestLogger = require('./middleware/requestLogger');
+const cartLocals = require('./middleware/cartLocals');
 const productRoutes = require('./routes/productRoutes');
 const cartRoutes = require('./routes/cartRoutes');
 
@@ -16,6 +18,9 @@ const SESSION_SECRET = process.env.SESSION_SECRET;
 // View engine setup
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+
+// Custom request logger middleware (registered first to log all requests)
+app.use(requestLogger);
 
 // Body parser for HTML forms
 app.use(express.urlencoded({ extended: true }));
@@ -38,16 +43,8 @@ app.use(
 );
 app.use(flash());
 
-// Expose cart count and flash messages to all EJS templates
-app.use((req, res, next) => {
-  const cart = Array.isArray(req.session.cart) ? req.session.cart : [];
-  res.locals.cartCount = cart.reduce((sum, item) => sum + (item.qty || 0), 0);
-  res.locals.flash = {
-    success: req.flash('success'),
-    error: req.flash('error'),
-  };
-  next();
-});
+// Custom cartCount & flash locals middleware (registered before routes)
+app.use(cartLocals);
 
 // Routes
 app.use('/', productRoutes);
